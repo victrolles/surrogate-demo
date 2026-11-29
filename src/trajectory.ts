@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { apiUrl } from './api'
+import { trajectoryError } from './i18n'
+import type { ErrorKey } from './i18n'
 
 export type Mode = 'simulation' | 'inference' | 'comparison'
 
@@ -46,7 +48,7 @@ export type Frame = {
 type Message = Frame
   | { type: 'started'; sample_hz: number }
   | { type: 'finished' | 'stopped' }
-  | { type: 'error'; message: string }
+  | { type: 'error'; code?: string; message: string }
 
 type Status = 'idle' | 'connecting' | 'running' | 'stopping' | 'finished' | 'stopped' | 'error'
 
@@ -57,7 +59,7 @@ export function useTrajectory() {
   const [status, setStatus] = useState<Status>('idle')
   const [frames, setFrames] = useState<Frame[]>([])
   const [run, setRun] = useState<Run | null>(null)
-  const [error, setError] = useState('')
+  const [error, setError] = useState<ErrorKey | null>(null)
   const [sampleHz, setSampleHz] = useState<number | null>(null)
   const busy = status === 'connecting' || status === 'running' || status === 'stopping'
 
@@ -74,7 +76,7 @@ export function useTrajectory() {
     setFrames([])
     setRun(null)
     setSampleHz(null)
-    setError('')
+    setError(null)
     setStatus('idle')
   }
 
@@ -107,7 +109,7 @@ export function useTrajectory() {
           detach()
           break
         case 'error':
-          setError(message.message)
+          setError(trajectoryError(message.code, message.message))
           setStatus('error')
           detach()
           break
@@ -116,7 +118,7 @@ export function useTrajectory() {
     connection.onclose = () => {
       if (socket.current !== connection) return
       socket.current = null
-      setError('Connexion au serveur interrompue. Vérifie que npm run dev est actif.')
+      setError('disconnected')
       setStatus('error')
     }
   }

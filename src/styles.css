@@ -24,6 +24,51 @@ nav { display: flex; align-self: stretch; gap: clamp(14px, 2.7vw, 35px); }
 nav button { background: none; color: var(--muted); border: 0; border-bottom: 3px solid transparent; padding: 3px 0 0; font-size: .91rem; font-weight: 630; }
 nav button:hover, nav button[aria-current] { color: var(--blue); }
 nav button[aria-current] { border-bottom-color: var(--blue); }
+.language-switch {
+  display: inline-flex;
+  gap: 2px;
+  margin-inline-start: auto;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fafc;
+}
+.language-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.language-switch button:hover { background: #eff4fa; }
+.language-switch button[aria-pressed="true"] { background: #e7effd; color: var(--blue); }
+.flag {
+  display: inline-block;
+  width: 16px;
+  height: 11px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #17293f22;
+}
+.flag-fr { background: linear-gradient(90deg, #002395 33.33%, #fff 33.33% 66.67%, #ed2939 66.67%); }
+.flag-en {
+  --flag-red: #c8102e;
+  background:
+    linear-gradient(90deg, transparent 42%, var(--flag-red) 42% 58%, transparent 58%),
+    linear-gradient(0deg, transparent 38%, var(--flag-red) 38% 62%, transparent 62%),
+    linear-gradient(90deg, transparent 36%, #fff 36% 64%, transparent 64%),
+    linear-gradient(0deg, transparent 30%, #fff 30% 70%, transparent 70%),
+    linear-gradient(35deg, transparent 45%, var(--flag-red) 45% 53%, transparent 53%),
+    linear-gradient(-35deg, transparent 45%, var(--flag-red) 45% 53%, transparent 53%),
+    linear-gradient(35deg, transparent 39%, #fff 39% 61%, transparent 61%),
+    linear-gradient(-35deg, transparent 39%, #fff 39% 61%, transparent 61%),
+    #012169;
+}
 .workspace { padding-block: 30px 38px; }
 .heading { display: flex; gap: 16px; justify-content: space-between; align-items: flex-end; margin-bottom: 23px; }
 .heading p { margin: 5px 0 0; color: var(--muted); }
@@ -116,8 +161,8 @@ input[type="range"] { display: block; width: 100%; accent-color: var(--blue); ma
   .charts { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
-  .topbar-inner { flex-wrap: wrap; gap: 6px 16px; padding-top: 10px; }
-  nav { min-height: 40px; }
+  .topbar-inner { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding-top: 10px; }
+  nav { grid-area: 2 / 1 / 3 / -1; min-height: 40px; }
   .workspace { padding-top: 22px; }
   .heading { align-items: flex-start; }
   .heading p { font-size: .87rem; }
