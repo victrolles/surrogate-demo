@@ -1,3 +1,5 @@
+import { locales, translations } from './i18n'
+import type { Language } from './i18n'
 import type { Parameters, PhysicalParameter, TrainingCoverage } from './trajectory'
 
 const fields = {
@@ -8,14 +10,14 @@ const fields = {
   omega0: { label: 'ω₀', unit: 'rad/s' },
 } satisfies Record<PhysicalParameter, { label: string; unit: string }>
 
-export function formatParameter(key: keyof Parameters, value: number) {
+export function formatParameter(key: keyof Parameters, value: number, locale: string) {
   if (key === 'theta0' && Math.abs(value) === Math.PI / 2) {
     return value < 0 ? '−π/2' : 'π/2'
   }
   if (key === 'theta0' && Math.abs(value) === Math.PI) {
     return value < 0 ? '−π' : 'π'
   }
-  return value.toLocaleString('fr-FR', { maximumFractionDigits: 4 })
+  return value.toLocaleString(locale, { maximumFractionDigits: 4 })
 }
 
 type Issue = { key: PhysicalParameter; actual: number; expected: number[] }
@@ -50,9 +52,11 @@ export function getCoverage(
   return { kind: training.method === 'fixed_sampling' ? 'grid' : 'within', issues: [] }
 }
 
-export function describeIssue({ key, actual, expected }: Issue, kind: CoverageKind) {
+export function describeIssue({ key, actual, expected }: Issue, kind: CoverageKind, language: Language) {
   const { label, unit } = fields[key]
-  const formatted = expected.map(value => formatParameter(key, value))
-  const target = kind === 'between' ? 'grille ' + formatted.join(' / ') : formatted.join(' à ')
-  return `${label} = ${formatParameter(key, actual)} ${unit} · ${target} ${unit}`
+  const { coverage } = translations[language]
+  const locale = locales[language]
+  const formatted = expected.map(value => formatParameter(key, value, locale))
+  const target = kind === 'between' ? `${coverage.grid} ${formatted.join(' / ')}` : formatted.join(coverage.rangeSeparator)
+  return `${label} = ${formatParameter(key, actual, locale)} ${unit} · ${target} ${unit}`
 }

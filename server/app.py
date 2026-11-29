@@ -5,7 +5,6 @@ from contextlib import suppress
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
 from .contracts import RunRequest
@@ -72,6 +71,11 @@ async def stream(socket: WebSocket, trajectory: Trajectory, stop: asyncio.Event)
     await socket.send_json({"type": "stopped" if stop.is_set() else "finished"})
 
 
+async def send_trajectory_error(socket: WebSocket, code: str, message: str, close_code: int):
+    await socket.send_json({"type": "error", "code": code, "message": message})
+    await socket.close(code=close_code)
+
+
 @app.websocket("/trajectory")
 async def trajectory_socket(socket: WebSocket):
     if socket.headers.get("origin") not in allowed_origins:
@@ -80,8 +84,7 @@ async def trajectory_socket(socket: WebSocket):
 
     await socket.accept()
     if trajectory_slots.locked():
-        await socket.send_json({"type": "error", "message": "Le serveur est occupé. Réessaie dans quelques secondes."})
-        await socket.close(code=1013)
+        await send_trajectory_error(socket, "server_busy", "Le serveur est occupé. Réessaie dans quelques secondes.", 1013)
         return
 
     async with trajectory_slots:
@@ -93,19 +96,21 @@ async def run_trajectory(socket: WebSocket):
     try:
         try:
             request = RunRequest.model_validate_json(await asyncio.wait_for(socket.receive_text(), 15))
-            checkpoint = None
-            if request.mode != "simulation":
-                checkpoint = discover_models().get(request.model_id)
-                if checkpoint is None:
-                    raise ValueError("Ce modèle n’est plus disponible. Recharge le catalogue.")
-        except ValidationError:
-            await socket.send_json({"type": "error", "message": "Paramètres de trajectoire invalides."})
-            await socket.close(code=1008)
+        except ValueError:
+            await send_trajectory_error(socket, "invalid_parameters", "Paramètres de trajectoire invalides.", 1008)
             return
-        except (TimeoutError, ValueError) as error:
-            await socket.send_json({"type": "error", "message": str(error) or "Aucune demande reçue."})
-            await socket.close(code=1008)
+        except TimeoutError:
+            await send_trajectory_error(socket, "request_timeout", "Aucune demande reçue.", 1008)
             return
+
+        checkpoint = None
+        if request.mode != "simulation":
+            checkpoint = discover_models().get(request.model_id)
+            if checkpoint is None:
+                await send_trajectory_error(
+                    socket, "model_unavailable", "Ce modèle n’est plus disponible. Recharge le catalogue.", 1008
+                )
+                return
 
         stop = asyncio.Event()
         listener = asyncio.create_task(listen_for_stop(socket, stop))
@@ -117,8 +122,9 @@ async def run_trajectory(socket: WebSocket):
     except Exception:
         logger.exception("Trajectory failed")
         with suppress(WebSocketDisconnect, OSError, RuntimeError):
-            await socket.send_json({"type": "error", "message": "Le calcul a échoué. Vérifie les paramètres et le modèle."})
-            await socket.close(code=1011)
+            await send_trajectory_error(
+                socket, "calculation_failed", "Le calcul a échoué. Vérifie les paramètres et le modèle.", 1011
+            )
     finally:
         if listener is not None:
             listener.cancel()

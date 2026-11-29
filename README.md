@@ -24,9 +24,11 @@ npm run build
 
 | Mode | Réglages | Affichage |
 | --- | --- | --- |
-| Simulation physique | Curseurs pour la durée, L, m, b, θ₀ et ω₀ | θ(t), ω(t) et pendule animé |
-| Inférence IA | Curseurs pour la durée, L, m, b, θ₀ et ω₀. Modèle et hyperparamètres | Trajectoire prédite et pendule animé |
+| Simulation physique | Curseurs pour la durée, L, m, b et θ₀ | θ(t), ω(t) et pendule animé |
+| Inférence IA | Curseurs pour la durée, L, m, b et θ₀. Modèle et hyperparamètres | Trajectoire prédite et pendule animé |
 | Comparaison | Modèle et curseurs communs aux deux trajectoires | Courbes et pendules superposés, IA en bleu et physique en orange pointillé. Erreurs moyennes absolues cumulées |
+
+Dans les trois modes, la vitesse initiale est fixée à 0 rad/s et le curseur d’amortissement b va de 0 à 0,5 kg/s.
 
 ## Architecture
 
