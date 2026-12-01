@@ -39,14 +39,15 @@ Dans les trois modes, la vitesse initiale est fixée à 0 rad/s et le curseur d�
 
 ## Checkpoints
 
-Les modèles sont entraînés à 30 Hz. Small et Medium désignent la taille du dataset. Les quatre réseaux ont une largeur de 64 neurones par couche cachée.
+Les trois modèles sont entraînés à 30 Hz.
 
-| Famille | Trajectoires d’entraînement | 1 couche cachée | 2 couches cachées |
-| --- | ---: | --- | --- |
-| MLP Small | 162 | `7vv6mwx6` | `nqqzs945` |
-| MLP Medium | 9 702 | `h8u6xyth` | `8za4e0nn` |
+| Modèle | Trajectoires d’entraînement | Couches cachées | Neurones par couche | Checkpoint |
+| --- | ---: | ---: | ---: | --- |
+| MLP Small · 1 couche | 162 | 1 | 64 | `7vv6mwx6` |
+| MLP Small · 2 couches | 162 | 2 | 64 | `nqqzs945` |
+| MLP · 4 × 1024 | 2 048 | 4 | 1 024 | `j0g98tkh` |
 
-Les poids Small proviennent de `pendulum-surrogate/runs/` et les poids Medium de `pendulum-surrogate/saved_runs/`.
+Les poids Small proviennent de `pendulum-surrogate/runs/`. Les poids de `j0g98tkh` proviennent de `pendulum-surrogate/saved_runs/j0g98tkh/model_1228800.pth`.
 
 Pour ajouter un modèle compatible, crée `models/<identifiant>/` avec un `model.pth` contenant le `state_dict` de `PendulumModel` et un `model.json` basé sur l’un des exemples fournis. Indique la largeur, le nombre de couches et la fréquence réellement utilisés à l’entraînement. Recharge ensuite la page pour actualiser la liste.
 
