@@ -1,5 +1,5 @@
 {
-  "label": "MLP Small · 1 couche",
+  "label": "MLP 0,5K",
   "hidden_size": 64,
   "num_hidden_layers": 1,
   "sample_hz": 30,

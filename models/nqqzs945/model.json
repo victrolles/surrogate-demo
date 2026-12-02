@@ -1,5 +1,5 @@
 {
-  "label": "MLP Small · 2 couches",
+  "label": "MLP 4,7K",
   "hidden_size": 64,
   "num_hidden_layers": 2,
   "sample_hz": 30,

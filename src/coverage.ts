@@ -14,8 +14,8 @@ export function formatParameter(key: keyof Parameters, value: number, locale: st
   if (key === 'theta0' && Math.abs(value) === Math.PI / 2) {
     return value < 0 ? '−π/2' : 'π/2'
   }
-  if (key === 'theta0' && Math.abs(value) === Math.PI) {
-    return value < 0 ? '−π' : 'π'
+  if (key === 'theta0' && Math.abs(value) === 3 * Math.PI / 4) {
+    return value < 0 ? '−3π/4' : '3π/4'
   }
   return value.toLocaleString(locale, { maximumFractionDigits: 4 })
 }

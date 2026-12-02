@@ -29,7 +29,7 @@ const fr = {
   sliders: {
     duration: 'Durée', l: 'Longueur L', m: 'Masse m', b: 'Amortissement b', theta0: 'Angle initial θ₀',
   },
-  scenarios: { label: 'Exemples évalués avec les MLP Small', good: 'Bon accord', divergent: 'Forte divergence' },
+  scenarios: { label: 'Exemples de trajectoires', good: 'Bon accord', divergent: 'Forte divergence' },
   actions: { start: 'Lancer', restart: 'Relancer', stop: 'Arrêter', reset: 'Réinitialiser' },
   model: {
     title: 'Modèle surrogate', checkpoint: 'Checkpoint', architecture: 'Architecture', activation: 'Activation',
@@ -100,7 +100,7 @@ const en: Messages = {
   },
   physical: 'Physical Parameters',
   sliders: { duration: 'Duration', l: 'Length L', m: 'Mass m', b: 'Damping b', theta0: 'Initial Angle θ₀' },
-  scenarios: { label: 'Examples evaluated with the Small MLPs', good: 'Good Agreement', divergent: 'Large Divergence' },
+  scenarios: { label: 'Example trajectories', good: 'Good Agreement', divergent: 'Large Divergence' },
   actions: { start: 'Start', restart: 'Run Again', stop: 'Stop', reset: 'Reset' },
   model: {
     title: 'Surrogate Model', checkpoint: 'Checkpoint', architecture: 'Architecture', activation: 'Activation',
@@ -145,8 +145,8 @@ const en: Messages = {
 export const translations = { fr, en }
 
 const englishCheckpointLabels: Record<string, string> = {
-  'MLP Small · 1 couche': 'MLP Small · 1 layer',
-  'MLP Small · 2 couches': 'MLP Small · 2 layers',
+  'MLP 0,5K': 'MLP 0.5K',
+  'MLP 4,7K': 'MLP 4.7K',
   'MLP Medium · 1 couche': 'MLP Medium · 1 layer',
   'MLP Medium · 2 couches': 'MLP Medium · 2 layers',
 }

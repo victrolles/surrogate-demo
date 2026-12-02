@@ -12,11 +12,11 @@ const languages = { fr: 'Français', en: 'English' }
 const languagePreference = 'surrogate-demo-language'
 
 const sliders: { key: keyof Messages['sliders']; unit: string; min: number; max: number; step: number }[] = [
-  { key: 'duration', unit: 's', min: 1, max: 30, step: 1 },
+  { key: 'duration', unit: 's', min: 1, max: 20, step: 1 },
   { key: 'l', unit: 'm', min: 0.25, max: 3, step: 0.05 },
   { key: 'm', unit: 'kg', min: 0.25, max: 3, step: 0.05 },
-  { key: 'b', unit: 'kg/s', min: 0, max: 0.5, step: 0.01 },
-  { key: 'theta0', unit: 'rad', min: -3.14, max: 3.14, step: 0.01 },
+  { key: 'b', unit: 'kg/s', min: 0, max: 0.3, step: 0.01 },
+  { key: 'theta0', unit: 'rad', min: -135, max: 135, step: 1 },
 ]
 
 const scenarioPresets: { key: 'good' | 'divergent'; parameters: Parameters }[] = [
@@ -26,7 +26,7 @@ const scenarioPresets: { key: 'good' | 'divergent'; parameters: Parameters }[] =
   },
   {
     key: 'divergent',
-    parameters: { ...defaults, l: 0.4, theta0: 2.6 },
+    parameters: { ...defaults, l: 0.4, theta0: 3 * Math.PI / 4 },
   },
 ]
 
@@ -176,24 +176,23 @@ export default function App() {
               </div>}
               {sliders.map(({ key, unit, min, max, step }) => <label className="slider" key={key}>
                 <span>{text.sliders[key]}<span className="slider-value">{formatParameter(key, parameters[key], locale)} {unit}</span></span>
-                <input type="range" min={min} max={max} step={step} value={parameters[key]}
+                <input type="range" min={min} max={max} step={step} value={key === 'theta0' ? Math.round(parameters[key] * 180 / Math.PI) : parameters[key]}
                   aria-label={text.sliders[key]}
                   aria-valuetext={formatParameter(key, parameters[key], locale) + ' ' + unit}
                   list={key === 'theta0' ? 'angle-grid' : undefined}
                   onChange={event => {
                     let value = event.target.valueAsNumber
                     if (key === 'theta0') {
-                      if (Math.abs(value) === 1.57) value = Math.sign(value) * Math.PI / 2
-                      if (Math.abs(value) === max) value = Math.sign(value) * Math.PI
+                      value = (value / 180) * Math.PI
                     }
                     setParameters({ ...parameters, [key]: value })
                   }} />
               </label>)}
               <datalist id="angle-grid">
-                <option value="-3.14" label="−π" />
-                <option value="-1.57" label="−π/2" />
-                <option value="1.57" label="π/2" />
-                <option value="3.14" label="π" />
+                <option value="-135" label="−3π/4" />
+                <option value="-90" label="−π/2" />
+                <option value="90" label="π/2" />
+                <option value="135" label="3π/4" />
               </datalist>
             </fieldset>
 

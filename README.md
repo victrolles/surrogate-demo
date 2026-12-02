@@ -28,7 +28,7 @@ npm run build
 | Inférence IA | Curseurs pour la durée, L, m, b et θ₀. Modèle et hyperparamètres | Trajectoire prédite et pendule animé |
 | Comparaison | Modèle et curseurs communs aux deux trajectoires | Courbes et pendules superposés, IA en bleu et physique en orange pointillé. Erreurs moyennes absolues cumulées |
 
-Dans les trois modes, la vitesse initiale est fixée à 0 rad/s et le curseur d’amortissement b va de 0 à 0,5 kg/s.
+Dans les trois modes, la vitesse initiale est fixée à 0 rad/s et le curseur d’amortissement b va de 0 à 0,3 kg/s. La durée maximale est de 20 s et l’angle initial va de −3π/4 à +3π/4.
 
 ## Architecture
 
@@ -39,15 +39,14 @@ Dans les trois modes, la vitesse initiale est fixée à 0 rad/s et le curseur d�
 
 ## Checkpoints
 
-Les trois modèles sont entraînés à 30 Hz.
+Les deux modèles sont entraînés à 30 Hz.
 
 | Modèle | Trajectoires d’entraînement | Couches cachées | Neurones par couche | Checkpoint |
 | --- | ---: | ---: | ---: | --- |
-| MLP Small · 1 couche | 162 | 1 | 64 | `7vv6mwx6` |
-| MLP Small · 2 couches | 162 | 2 | 64 | `nqqzs945` |
-| MLP · 4 × 1024 | 2 048 | 4 | 1 024 | `j0g98tkh` |
+| MLP 0,5K | 162 | 1 | 64 | `7vv6mwx6` |
+| MLP 4,7K | 162 | 2 | 64 | `nqqzs945` |
 
-Les poids Small proviennent de `pendulum-surrogate/runs/`. Les poids de `j0g98tkh` proviennent de `pendulum-surrogate/saved_runs/j0g98tkh/model_1228800.pth`.
+Les poids Small proviennent de `pendulum-surrogate/runs/`.
 
 Pour ajouter un modèle compatible, crée `models/<identifiant>/` avec un `model.pth` contenant le `state_dict` de `PendulumModel` et un `model.json` basé sur l’un des exemples fournis. Indique la largeur, le nombre de couches et la fréquence réellement utilisés à l’entraînement. Recharge ensuite la page pour actualiser la liste.
 
