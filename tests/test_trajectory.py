@@ -9,10 +9,12 @@ from server.trajectory import Trajectory
 
 
 class TrajectoryTests(unittest.TestCase):
-    def test_comparison_aligns_both_models_with_reference(self):
+    def test_comparison_aligns_all_models_with_reference(self):
         checkpoints = discover_models()
-        self.assertEqual({"7vv6mwx6", "nqqzs945"}, {"7vv6mwx6", "nqqzs945"} & checkpoints.keys())
-        for key in ("7vv6mwx6", "nqqzs945"):
+        expected = ["7vv6mwx6", "nqqzs945", "1b60v1v0"]
+        self.assertEqual(expected, list(checkpoints))
+        self.assertEqual(3156994, checkpoints["1b60v1v0"].info.parameter_count)
+        for key in checkpoints:
             with self.subTest(model=key):
                 request = RunRequest(mode="comparison", duration=1, model_id=key)
                 checkpoint = checkpoints[key]
@@ -32,11 +34,16 @@ class TrajectoryTests(unittest.TestCase):
                 np.testing.assert_allclose(frames[-1]["mae"], errors.mean(axis=0))
 
     def test_modes_include_only_requested_series(self):
-        key = "7vv6mwx6"
         simulation = Trajectory(RunRequest(mode="simulation", duration=1), None)
         self.assertNotIn("inference", simulation.frame(1))
-        inference = Trajectory(RunRequest(mode="inference", model_id=key, duration=1), discover_models()[key])
-        self.assertNotIn("simulation", inference.frame(1))
+        for key, checkpoint in discover_models().items():
+            with self.subTest(model=key):
+                inference = Trajectory(RunRequest(mode="inference", model_id=key, duration=1), checkpoint)
+                frames = [inference.frame(index) for index in range(inference.steps + 1)]
+                self.assertNotIn("simulation", frames[-1])
+                self.assertNotIn("mae", frames[-1])
+                self.assertEqual(1.0, frames[-1]["time"])
+                self.assertTrue(np.isfinite([frame["inference"] for frame in frames]).all())
 
     def test_request_rejects_invalid_parameters(self):
         for fields in ({"duration": 0}, {"duration": 1.5}, {"m": 0}, {"theta0": float("nan")}):

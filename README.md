@@ -39,14 +39,17 @@ Dans les trois modes, la vitesse initiale est fixée à 0 rad/s et le curseur d�
 
 ## Checkpoints
 
-Les deux modèles sont entraînés à 30 Hz.
+Les trois modèles sont entraînés à 30 Hz et sont disponibles en Inférence IA et en Comparaison.
 
-| Modèle | Trajectoires d’entraînement | Couches cachées | Neurones par couche | Checkpoint |
-| --- | ---: | ---: | ---: | --- |
-| MLP 0,5K | 162 | 1 | 64 | `7vv6mwx6` |
-| MLP 4,7K | 162 | 2 | 64 | `nqqzs945` |
+| Modèle | Paramètres | Trajectoires d’entraînement | Couches cachées | Neurones par couche | Checkpoint |
+| --- | ---: | ---: | ---: | ---: | --- |
+| MLP 0,5K | 514 | 162 | 1 | 64 | `7vv6mwx6` |
+| MLP 4,7K | 4 674 | 162 | 2 | 64 | `nqqzs945` |
+| MLP 3,2M | 3 156 994 | 2 058 | 4 | 1 024 | `1b60v1v0` |
 
 Les poids Small proviennent de `pendulum-surrogate/runs/`.
+
+Le checkpoint `1b60v1v0` provient de `pendulum-surrogate/saved_runs/1b60v1v0/model_2469600.pth`. Son architecture est 5 → 1 024 → 1 024 → 1 024 → 1 024 → 2, soit `(5 + 1) × 1 024 + 3 × (1 024 + 1) × 1 024 + (1 024 + 1) × 2 = 3 156 994` paramètres, biais inclus. Il a été entraîné pendant 500 époques avec un taux d’apprentissage de 0,0005. Les métadonnées de couverture et les 2 058 trajectoires d’entraînement sont issues de l’archive `pendulum_dataset_2469600_551c828d324f472b9f3bde887ff5aeaf.npz` référencée par le run ; les 2 058 trajectoires de validation inédites sont exclues de ce nombre.
 
 Pour ajouter un modèle compatible, crée `models/<identifiant>/` avec un `model.pth` contenant le `state_dict` de `PendulumModel` et un `model.json` basé sur l’un des exemples fournis. Indique la largeur, le nombre de couches et la fréquence réellement utilisés à l’entraînement. Recharge ensuite la page pour actualiser la liste.
 

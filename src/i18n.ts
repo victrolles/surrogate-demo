@@ -147,6 +147,7 @@ export const translations = { fr, en }
 const englishCheckpointLabels: Record<string, string> = {
   'MLP 0,5K': 'MLP 0.5K',
   'MLP 4,7K': 'MLP 4.7K',
+  'MLP 3,2M': 'MLP 3.2M',
   'MLP Medium · 1 couche': 'MLP Medium · 1 layer',
   'MLP Medium · 2 couches': 'MLP Medium · 2 layers',
 }

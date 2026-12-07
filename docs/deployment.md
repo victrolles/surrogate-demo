@@ -4,7 +4,7 @@ Vercel héberge l’interface React. Le navigateur charge le catalogue par HTTPS
 
 ## 1. Préparer GitHub et la tour Windows
 
-Publie sur GitHub la version de `surrogate-demo` qui contient les deux fichiers `model.pth` et leurs métadonnées. Clone ou mets à jour ce dépôt sur la tour. Depuis sa racine, prépare l’environnement avec Python 3.13.
+Publie sur GitHub la version de `surrogate-demo` qui contient les trois checkpoints `model.pth` et leurs métadonnées. Clone ou mets à jour ce dépôt sur la tour. Depuis sa racine, prépare l’environnement avec Python 3.13.
 
 ```powershell
 python -m venv .venv
@@ -46,7 +46,9 @@ FastAPI autorise par défaut `https://surrogate-demo-chi.vercel.app` et `https:/
 
 ## 5. Vérifier depuis un autre appareil
 
-Teste d’abord `/health`, puis `/models` sur le sous-domaine Cloudflare. Le premier doit renvoyer `{"status":"ok"}` et le second doit lister les deux checkpoints. Ouvre ensuite l’URL Vercel et lance une comparaison. Dans l’onglet **Réseau → WS** des outils développeur, la requête `wss://…/trajectory` doit s’ouvrir avec le statut 101.
+Teste d’abord `/health`, puis `/models` sur le sous-domaine Cloudflare. Le premier doit renvoyer `{"status":"ok"}` et le second doit lister les trois checkpoints, dont `1b60v1v0` avec 3 156 994 paramètres. Ouvre ensuite l’URL Vercel et lance une comparaison. Dans l’onglet **Réseau → WS** des outils développeur, la requête `wss://…/trajectory` doit s’ouvrir avec le statut 101.
+
+Avec le déploiement Docker Compose sur le serveur Linux, les checkpoints sont copiés dans l’image. Après un ajout, reconstruis le service depuis `/home/victor/deploy` avec `sudo docker compose up -d --build surrogate`, puis recharge la page pour récupérer le catalogue actualisé.
 
 - Si Cloudflare renvoie une 502, vérifie sur la tour que `http://127.0.0.1:8001/health` répond et que la route pointe sur ce port.
 - Si le catalogue est bloqué par CORS ou que le WebSocket reçoit une 403, vérifie l’origine exacte de l’interface. Si elle diffère des origines autorisées par défaut, ajoute-la à `SURROGATE_CORS_ORIGINS` et redémarre FastAPI.
