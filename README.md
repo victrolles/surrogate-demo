@@ -39,17 +39,20 @@ Dans les trois modes, la vitesse initiale est fixée à 0 rad/s et le curseur d�
 
 ## Checkpoints
 
-Les trois modèles sont entraînés à 30 Hz et sont disponibles en Inférence IA et en Comparaison.
+Les quatre modèles sont entraînés à 30 Hz et sont disponibles en Inférence IA et en Comparaison.
 
 | Modèle | Paramètres | Trajectoires d’entraînement | Couches cachées | Neurones par couche | Checkpoint |
 | --- | ---: | ---: | ---: | ---: | --- |
 | MLP 0,5K | 514 | 162 | 1 | 64 | `7vv6mwx6` |
 | MLP 4,7K | 4 674 | 162 | 2 | 64 | `nqqzs945` |
 | MLP 4,2M | 4 206 594 | 2 058 | 5 | 1 024 | `cdijx6t2` |
+| MLP 4,2M + perte physique | 4 206 594 | 2 058 | 5 | 1 024 | `ozg9rais` |
 
 Les poids Small proviennent de `pendulum-surrogate/runs/`.
 
 Le checkpoint `cdijx6t2` remplace `1b60v1v0`. Les fichiers transférés `model_2469600.pth` (renommé `model.pth` pour le catalogue) et `metrics.json` sont conservés dans `models/cdijx6t2/`. Son architecture est 5 → 1 024 → 1 024 → 1 024 → 1 024 → 1 024 → 2, soit `(5 + 1) × 1 024 + 4 × (1 024 + 1) × 1 024 + (1 024 + 1) × 2 = 4 206 594` paramètres, biais inclus. Il a été entraîné pendant 1 000 époques avec un taux d’apprentissage de 0,0001, selon son `metrics.json`. Le run référence la même archive `pendulum_dataset_2469600_551c828d324f472b9f3bde887ff5aeaf.npz` et la même empreinte SHA-256 que le modèle remplacé ; sa couverture et ses 2 058 trajectoires d’entraînement sont donc conservées. Les 2 058 trajectoires de validation inédites sont exclues de ce nombre.
+
+Le checkpoint `ozg9rais` est ajouté à côté de `cdijx6t2`. Il conserve la même architecture, le même dataset (SHA-256 identique), les 1 000 époques, le taux d’apprentissage de 0,0001 et les tailles de batch (8 192 pour l’entraînement, 65 536 pour l’évaluation). Sa différence est l’objectif `MSE + 0,1 × perte physique` : `physics_aware_loss=true` et `physics_loss_weight=0.1`. La perte physique pénalise les résidus des équations du pendule discrétisées par la règle des trapèzes, avec le même amortissement que le simulateur. Elle intervient à l’entraînement ; l’inférence utilise le même réseau ReLU que le modèle standard. Les poids et le rapport proviennent de `pendulum-surrogate/saved_runs/ozg9rais/` ; le rapport est conservé sous `models/ozg9rais/metrics.json`. Le libellé anglais est « MLP 4.2M + physics loss ».
 
 Pour ajouter un modèle compatible, crée `models/<identifiant>/` avec un `model.pth` contenant le `state_dict` de `PendulumModel` et un `model.json` basé sur l’un des exemples fournis. Indique la largeur, le nombre de couches et la fréquence réellement utilisés à l’entraînement. Recharge ensuite la page pour actualiser la liste.
 

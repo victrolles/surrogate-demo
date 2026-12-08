@@ -1,0 +1,52 @@
+{
+  "label": "MLP 4,2M + perte physique",
+  "hidden_size": 1024,
+  "num_hidden_layers": 5,
+  "sample_hz": 30,
+  "learning_rate": 0.0001,
+  "epochs": 1000,
+  "training_trajectories": 2058,
+  "training_coverage": {
+    "method": "fixed_sampling",
+    "ranges": {
+      "l": [
+        0.25,
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0
+      ],
+      "m": [
+        0.25,
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0
+      ],
+      "b": [
+        0.0,
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "theta0": [
+        -2.35619449,
+        -1.57079633,
+        -0.78539816,
+        0.78539816,
+        1.57079633,
+        2.35619449
+      ],
+      "omega0": [
+        0.0
+      ]
+    }
+  }
+}

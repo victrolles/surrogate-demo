@@ -148,6 +148,7 @@ const englishCheckpointLabels: Record<string, string> = {
   'MLP 0,5K': 'MLP 0.5K',
   'MLP 4,7K': 'MLP 4.7K',
   'MLP 4,2M': 'MLP 4.2M',
+  'MLP 4,2M + perte physique': 'MLP 4.2M + physics loss',
   'MLP Medium · 1 couche': 'MLP Medium · 1 layer',
   'MLP Medium · 2 couches': 'MLP Medium · 2 layers',
 }

@@ -4,7 +4,7 @@ Vercel héberge l’interface React. Le navigateur charge le catalogue par HTTPS
 
 ## 1. Préparer GitHub et la tour Windows
 
-Publie sur GitHub la version de `surrogate-demo` qui contient les trois checkpoints `model.pth` et leurs métadonnées. Clone ou mets à jour ce dépôt sur la tour. Depuis sa racine, prépare l’environnement avec Python 3.13.
+Publie sur GitHub la version de `surrogate-demo` qui contient les quatre checkpoints `model.pth` et leurs métadonnées. Clone ou mets à jour ce dépôt sur la tour. Depuis sa racine, prépare l’environnement avec Python 3.13.
 
 ```powershell
 python -m venv .venv
@@ -46,7 +46,7 @@ FastAPI autorise par défaut `https://surrogate-demo-chi.vercel.app` et `https:/
 
 ## 5. Vérifier depuis un autre appareil
 
-Teste d’abord `/health`, puis `/models` sur le sous-domaine Cloudflare. Le premier doit renvoyer `{"status":"ok"}` et le second doit lister les trois checkpoints, dont `cdijx6t2` avec 4 206 594 paramètres. Ouvre ensuite l’URL Vercel et lance une comparaison. Dans l’onglet **Réseau → WS** des outils développeur, la requête `wss://…/trajectory` doit s’ouvrir avec le statut 101.
+Teste d’abord `/health`, puis `/models` sur le sous-domaine Cloudflare. Le premier doit renvoyer `{"status":"ok"}` et le second doit lister les quatre checkpoints, dont `cdijx6t2` et `ozg9rais` avec chacun 4 206 594 paramètres ; `ozg9rais` porte le libellé « MLP 4,2M + perte physique ». Ouvre ensuite l’URL Vercel et lance une comparaison. Dans l’onglet **Réseau → WS** des outils développeur, la requête `wss://…/trajectory` doit s’ouvrir avec le statut 101.
 
 Avec le déploiement Docker Compose sur le serveur Linux, les checkpoints sont copiés dans l’image. Après un ajout, reconstruis le service depuis `/home/victor/deploy` avec `sudo docker compose up -d --build surrogate`, puis recharge la page pour récupérer le catalogue actualisé.
 
