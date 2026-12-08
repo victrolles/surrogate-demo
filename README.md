@@ -45,11 +45,11 @@ Les trois modèles sont entraînés à 30 Hz et sont disponibles en Inférence I
 | --- | ---: | ---: | ---: | ---: | --- |
 | MLP 0,5K | 514 | 162 | 1 | 64 | `7vv6mwx6` |
 | MLP 4,7K | 4 674 | 162 | 2 | 64 | `nqqzs945` |
-| MLP 3,2M | 3 156 994 | 2 058 | 4 | 1 024 | `1b60v1v0` |
+| MLP 4,2M | 4 206 594 | 2 058 | 5 | 1 024 | `cdijx6t2` |
 
 Les poids Small proviennent de `pendulum-surrogate/runs/`.
 
-Le checkpoint `1b60v1v0` provient de `pendulum-surrogate/saved_runs/1b60v1v0/model_2469600.pth`. Son architecture est 5 → 1 024 → 1 024 → 1 024 → 1 024 → 2, soit `(5 + 1) × 1 024 + 3 × (1 024 + 1) × 1 024 + (1 024 + 1) × 2 = 3 156 994` paramètres, biais inclus. Il a été entraîné pendant 500 époques avec un taux d’apprentissage de 0,0005. Les métadonnées de couverture et les 2 058 trajectoires d’entraînement sont issues de l’archive `pendulum_dataset_2469600_551c828d324f472b9f3bde887ff5aeaf.npz` référencée par le run ; les 2 058 trajectoires de validation inédites sont exclues de ce nombre.
+Le checkpoint `cdijx6t2` remplace `1b60v1v0`. Les fichiers transférés `model_2469600.pth` (renommé `model.pth` pour le catalogue) et `metrics.json` sont conservés dans `models/cdijx6t2/`. Son architecture est 5 → 1 024 → 1 024 → 1 024 → 1 024 → 1 024 → 2, soit `(5 + 1) × 1 024 + 4 × (1 024 + 1) × 1 024 + (1 024 + 1) × 2 = 4 206 594` paramètres, biais inclus. Il a été entraîné pendant 1 000 époques avec un taux d’apprentissage de 0,0001, selon son `metrics.json`. Le run référence la même archive `pendulum_dataset_2469600_551c828d324f472b9f3bde887ff5aeaf.npz` et la même empreinte SHA-256 que le modèle remplacé ; sa couverture et ses 2 058 trajectoires d’entraînement sont donc conservées. Les 2 058 trajectoires de validation inédites sont exclues de ce nombre.
 
 Pour ajouter un modèle compatible, crée `models/<identifiant>/` avec un `model.pth` contenant le `state_dict` de `PendulumModel` et un `model.json` basé sur l’un des exemples fournis. Indique la largeur, le nombre de couches et la fréquence réellement utilisés à l’entraînement. Recharge ensuite la page pour actualiser la liste.
 

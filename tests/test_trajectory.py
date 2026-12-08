@@ -11,9 +11,9 @@ from server.trajectory import Trajectory
 class TrajectoryTests(unittest.TestCase):
     def test_comparison_aligns_all_models_with_reference(self):
         checkpoints = discover_models()
-        expected = ["7vv6mwx6", "nqqzs945", "1b60v1v0"]
+        expected = ["7vv6mwx6", "nqqzs945", "cdijx6t2"]
         self.assertEqual(expected, list(checkpoints))
-        self.assertEqual(3156994, checkpoints["1b60v1v0"].info.parameter_count)
+        self.assertEqual(4206594, checkpoints["cdijx6t2"].info.parameter_count)
         for key in checkpoints:
             with self.subTest(model=key):
                 request = RunRequest(mode="comparison", duration=1, model_id=key)

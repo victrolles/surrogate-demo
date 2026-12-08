@@ -1,10 +1,10 @@
 {
-  "label": "MLP 3,2M",
+  "label": "MLP 4,2M",
   "hidden_size": 1024,
-  "num_hidden_layers": 4,
+  "num_hidden_layers": 5,
   "sample_hz": 30,
-  "learning_rate": 0.0005,
-  "epochs": 500,
+  "learning_rate": 0.0001,
+  "epochs": 1000,
   "training_trajectories": 2058,
   "training_coverage": {
     "method": "fixed_sampling",

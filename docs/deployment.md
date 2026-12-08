@@ -46,7 +46,7 @@ FastAPI autorise par défaut `https://surrogate-demo-chi.vercel.app` et `https:/
 
 ## 5. Vérifier depuis un autre appareil
 
-Teste d’abord `/health`, puis `/models` sur le sous-domaine Cloudflare. Le premier doit renvoyer `{"status":"ok"}` et le second doit lister les trois checkpoints, dont `1b60v1v0` avec 3 156 994 paramètres. Ouvre ensuite l’URL Vercel et lance une comparaison. Dans l’onglet **Réseau → WS** des outils développeur, la requête `wss://…/trajectory` doit s’ouvrir avec le statut 101.
+Teste d’abord `/health`, puis `/models` sur le sous-domaine Cloudflare. Le premier doit renvoyer `{"status":"ok"}` et le second doit lister les trois checkpoints, dont `cdijx6t2` avec 4 206 594 paramètres. Ouvre ensuite l’URL Vercel et lance une comparaison. Dans l’onglet **Réseau → WS** des outils développeur, la requête `wss://…/trajectory` doit s’ouvrir avec le statut 101.
 
 Avec le déploiement Docker Compose sur le serveur Linux, les checkpoints sont copiés dans l’image. Après un ajout, reconstruis le service depuis `/home/victor/deploy` avec `sudo docker compose up -d --build surrogate`, puis recharge la page pour récupérer le catalogue actualisé.
 
